@@ -1,0 +1,32 @@
+# Runs on every push: checks formatting and that every project's code is valid.
+# It never touches your AWS account (no credentials are given to it).
+name: terraform-checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - 00-account-guardrails
+          - 01-vpc
+          - 02-static-site
+          - 03-web-tier
+          - 04-serverless-pipeline
+          - 05-capstone
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format check
+        run: terraform fmt -check -recursive
+      - name: Init (no backend, no AWS access)
+        working-directory: ${{ matrix.project }}
+        run: terraform init -backend=false -input=false
+      - name: Validate
+        working-directory: ${{ matrix.project }}
+        run: terraform validate

@@ -1,0 +1,17 @@
+# Terraform working files and state. State can contain secrets, so it never goes to GitHub.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+# Your real variable values (your email lives here)
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Build output (the Lambda zip)
+.build/
+# Mac clutter
+.DS_Store

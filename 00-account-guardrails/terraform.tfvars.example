@@ -1,0 +1,4 @@
+# Copy this file to terraform.tfvars and fill it in. terraform.tfvars is in
+# .gitignore, so your email never ends up on GitHub.
+alert_email = "you@example.com"
+# budget_name = "My Monthly Budget"   # use your console budget's exact name if you import it

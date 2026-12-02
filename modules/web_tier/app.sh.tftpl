@@ -1,0 +1,69 @@
+#!/bin/bash
+# Runs once when each app server boots. It needs no internet access:
+# Amazon Linux already has Python, so the web server is plain Python.
+set -eux
+
+TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+INSTANCE_ID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)
+AZ=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone)
+
+mkdir -p /opt/web
+cat > /opt/web/server.py <<'PY'
+import os, socket, html
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+INSTANCE_ID = os.environ.get("INSTANCE_ID", "?")
+AZ = os.environ.get("AZ", "?")
+DB_HOST = os.environ.get("DB_HOST", "")
+
+def db_line():
+    if not DB_HOST:
+        return ""
+    try:
+        socket.create_connection((DB_HOST, 3306), timeout=2).close()
+        status = "reachable on port 3306"
+    except Exception as e:
+        status = "NOT reachable (" + type(e).__name__ + ")"
+    return "<p>Database <code>" + html.escape(DB_HOST) + "</code>: <b>" + status + "</b></p>"
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/health":
+            body = b"ok"
+        else:
+            body = ("<!doctype html><title>saa-labs</title>"
+                    "<body style='font-family:system-ui;max-width:40rem;margin:3rem auto'>"
+                    "<h1>Hello from " + html.escape(AZ) + "</h1>"
+                    "<p>Instance <code>" + html.escape(INSTANCE_ID) + "</code></p>"
+                    + db_line() +
+                    "<p>Refresh to see the load balancer switch servers.</p></body>").encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain" if self.path == "/health" else "text/html")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+ThreadingHTTPServer(("", 80), Handler).serve_forever()
+PY
+
+cat > /etc/systemd/system/web.service <<UNIT
+[Unit]
+Description=saa-labs demo web server
+After=network-online.target
+
+[Service]
+Environment=INSTANCE_ID=$INSTANCE_ID
+Environment=AZ=$AZ
+Environment=DB_HOST=${db_host}
+ExecStart=/usr/bin/python3 /opt/web/server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now web.service
