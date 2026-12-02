@@ -15,11 +15,13 @@ The safety net for every other project. **This one stays deployed** and costs no
 
 Follow step 4 in [SETUP.md](../SETUP.md). It imports your existing console budget, then applies the rest.
 
-## Screenshots to take
+## Screenshots
 
-1. The budget in the Billing console showing its three alerts.
-2. S3 → Block Public Access settings for this account: all four on.
-3. EC2 → Settings → EBS encryption: "Always encrypt new EBS volumes" enabled.
+![Budget with three alerts](screenshots/00-budget-alerts.png)
+
+![S3 Block Public Access on for the whole account](screenshots/00-s3-block-public-access.png)
+
+![EBS encryption enabled by default in Ohio](screenshots/00-ebs-encryption.png)
 
 ## Walkthrough
 
@@ -39,4 +41,4 @@ Follow step 4 in [SETUP.md](../SETUP.md). It imports your existing console budge
 
 ## What I learned
 
-_Write 3–5 sentences in your own words here._
+I learned how to import an AWS budget into Terraform. We imported the budget so that Terraform and AWS would be in sync. A plan is written in the Terraform files; it compares my code to the AWS architecture and tells me what it would change. The apply is me actually applying the changes. The S3 block keeping my files private seems to be the most important guardrail for data security.
