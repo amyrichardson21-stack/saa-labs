@@ -61,12 +61,15 @@ terraform destroy
 ../scripts/check-leftovers.sh
 ```
 
-## Screenshots to take
+## Screenshots
 
-1. VPC → Resource map showing both AZs, four subnets and the gateways.
-2. The private instance reading `hello.txt` while `curl` to the internet times out.
-3. The same `curl` working with `enable_nat=true`.
-4. A few lines of Flow Logs from the S3 bucket (S3 → the `saa-01-flow-logs-` bucket → open one file).
+![VPC resource map](screenshots/01-resource-map.png)
+
+![Private instance reads S3 but the internet is blocked](screenshots/01-private-s3-works-internet-blocked.png)
+
+![NAT turned on, internet works](screenshots/01-nat-on-curl-works.png)
+
+![Flow logs](screenshots/01-flow-logs.png)
 
 ## Walkthrough
 
@@ -98,4 +101,4 @@ terraform destroy
 
 ## What I learned
 
-_Write 3–5 sentences in your own words here._
+I learned more about how NAT gateways work and how to turn one on and off with a Terraform variable. I also learned that private EC2 instances can connect to S3 without the internet through an S3 gateway endpoint. The S3 gateway endpoint is free, so it's better to use that for S3 traffic rather than a NAT gateway. I used an EC2 Instance Connect Endpoint to connect to my private EC2 instance, even though it has no public IP.
