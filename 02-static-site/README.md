@@ -64,4 +64,4 @@ terraform destroy
 
 ## What I learned
 
-_Write 3–5 sentences in your own words here._
+The bucket is private so that no one can bypass CloudFront and access the bucket directly. Anyone can visit the site through CloudFront, but only my CloudFront distribution has permission to read the bucket, using Origin Access Control (OAC) and a bucket policy. The invalidation made CloudFront's cached files invalid, so the edge locations had to fetch fresh copies from S3. This is commonly used after updates so CloudFront's cache doesn't send users old information.
