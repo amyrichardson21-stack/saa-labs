@@ -19,8 +19,8 @@
 // Make a variable called box that holds the element with the id "dashboard".
 // Then set its text to "Dashboard starting..." and refresh the page to check.
 // Look up: const, document.getElementById, textContent
-
-
+const box = document.getElementById("dashboard");
+box.textContent = "Dashboard starting...";
 // ---------- Step 2: ask the server who it is ----------
 // Write an async function called check. Inside it:
 //   - fetch "/whoami" and wait for the answer (await)
