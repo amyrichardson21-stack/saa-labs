@@ -60,3 +60,9 @@ variable "db_host" {
   type        = string
   default     = ""
 }
+
+variable "app_js" {
+  description = "Optional JavaScript served at /app.js and loaded by the web page (project 03's dashboard). Empty = no script."
+  type        = string
+  default     = ""
+}

@@ -7,7 +7,7 @@ Hands-on AWS projects I built while studying for the **AWS Certified Solutions A
 | 00 | [Account guardrails](00-account-guardrails/) | Budget alerts, account-wide S3 public access block, default EBS encryption, IAM password policy | Secure, Cost |
 | 01 | [Two-AZ VPC](01-vpc/) | Public/private subnets in 2 AZs, routing, S3 gateway endpoint, NAT on a switch, Flow Logs, bastion-free SSH | Secure, Resilient |
 | 02 | [Static site on S3 + CloudFront](02-static-site/) | Private bucket, Origin Access Control, HTTPS only, edge caching | Secure, Performance |
-| 03 | [Auto Scaling web tier](03-web-tier/) | ALB across 2 AZs, Auto Scaling with target tracking, self-healing, layered security groups | Resilient, Performance |
+| 03 | [Auto Scaling web tier](03-web-tier/) | ALB across 2 AZs, Auto Scaling with target tracking, self-healing, layered security groups, and a live JavaScript dashboard I wrote | Resilient, Performance |
 | 04 | [Serverless upload pipeline](04-serverless-pipeline/) | S3 events → SQS with a dead-letter queue → Lambda → DynamoDB, least-privilege IAM | Resilient, Cost |
 | 05 | [Three-tier capstone](05-capstone/) | ALB → Auto Scaling app → RDS MySQL Multi-AZ, Parameter Store, CloudWatch alarms, AWS Backup | All four |
 

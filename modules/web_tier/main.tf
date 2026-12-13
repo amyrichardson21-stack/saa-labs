@@ -102,7 +102,10 @@ resource "aws_launch_template" "app" {
   instance_type = var.instance_type
 
   vpc_security_group_ids = [aws_security_group.app.id]
-  user_data              = base64encode(templatefile("${path.module}/app.sh.tftpl", { db_host = var.db_host }))
+  user_data = base64encode(templatefile("${path.module}/app.sh.tftpl", {
+    db_host    = var.db_host
+    app_js_b64 = base64encode(var.app_js)
+  }))
 
   # "standard" means a burstable instance slows down instead of billing extra
   # when you run it at 100% CPU for a while (like during the stress test).

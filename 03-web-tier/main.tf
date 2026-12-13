@@ -24,4 +24,7 @@ module "web" {
   desired_capacity = 2
   max_size         = var.max_size
   cpu_target       = 50
+
+  # My own JavaScript dashboard, served by every app server.
+  app_js = file("${path.module}/dashboard/app.js")
 }
