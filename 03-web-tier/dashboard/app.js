@@ -33,11 +33,11 @@ async function check() {
  const data = await response.json();
  console.log(data);
 }
-check();
+
 // ---------- Step 3: do it every second ----------
 // Instead of calling check() once, make it run every 1000 milliseconds.
 // Look up: setInterval
-
+setInterval(check, 1000);
 
 // ---------- Step 4: count the answers ----------
 // Above your function, make an empty object called counts: {}
