@@ -28,8 +28,12 @@ box.textContent = "Dashboard starting...";
 //   - console.log the object so you can see it in the JavaScript Console
 // Call check() once at the bottom of the file to try it.
 // Look up: async function, fetch, await, response.json(), console.log
-
-
+async function check() { 
+ const response = await fetch("/whoami");
+ const data = await response.json();
+ console.log(data);
+}
+check();
 // ---------- Step 3: do it every second ----------
 // Instead of calling check() once, make it run every 1000 milliseconds.
 // Look up: setInterval
