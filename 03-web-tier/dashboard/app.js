@@ -28,10 +28,16 @@ box.textContent = "Dashboard starting...";
 //   - console.log the object so you can see it in the JavaScript Console
 // Call check() once at the bottom of the file to try it.
 // Look up: async function, fetch, await, response.json(), console.log
+const counts = {};
 async function check() { 
  const response = await fetch("/whoami");
  const data = await response.json();
  console.log(data);
+   if (counts[data.instance] === undefined) {
+    counts[data.instance] = 0;
+   }
+   counts[data.instance] = counts[data.instance] + 1;
+   console.log(counts);
 }
 
 // ---------- Step 3: do it every second ----------
