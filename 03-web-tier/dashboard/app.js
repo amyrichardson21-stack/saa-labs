@@ -29,6 +29,7 @@ box.textContent = "Dashboard starting...";
 // Call check() once at the bottom of the file to try it.
 // Look up: async function, fetch, await, response.json(), console.log
 const counts = {};
+const zones = {};
 async function check() { 
  const response = await fetch("/whoami");
  const data = await response.json();
@@ -37,7 +38,13 @@ async function check() {
     counts[data.instance] = 0;
    }
    counts[data.instance] = counts[data.instance] + 1;
+   zones[data.instance] = data.az;
    console.log(counts);
+   let text = "";
+   for (const id in counts) {
+    text = text + `${id} (${zones[id]}): ${counts[id]} answers\n`;
+   }
+   box.innerText = text;
 }
 
 // ---------- Step 3: do it every second ----------
